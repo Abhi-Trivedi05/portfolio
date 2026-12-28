@@ -1,0 +1,456 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Michroma&family=Oswald:wght@700;800&family=Space+Grotesk:wght@300..700&family=Syne:wght@400..800&family=Unbounded:wght@700;800;900&display=swap');
+
+@font-face {
+  font-family: 'Caitog';
+  src: url('./assets/caitog.demo.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CS Behati';
+  src: url('./assets/cs-behati-demo.regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-bg: var(--bg);
+  --color-light-text: var(--light-text);
+  --color-muted-text: var(--muted-text);
+  --color-card-bg: var(--card-bg);
+  --color-input-bg: var(--input-bg);
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-heading: "Bebas Neue", sans-serif;
+  --font-caitog: "Caitog", sans-serif;
+  --font-behati: "CS Behati", sans-serif;
+  --font-hero-name: "Caitog", "CS Behati", sans-serif;
+  --font-name: "Caitog", "CS Behati", sans-serif;
+  --font-logo: "Caitog", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-syne: "Inter", sans-serif;
+  --font-space: "Inter", sans-serif;
+}
+
+@layer base {
+  html, body {
+    background-color: #0d0d0d !important;
+    color: #ffffff;
+    max-width: 100vw;
+  }
+
+  /* Use clip for horizontal overflow — unlike hidden, clip does NOT break position: sticky */
+  html {
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+  }
+  body {
+    overflow-x: clip !important;
+  }
+
+  :root {
+    --primary: #000000;
+    --accent: #555555;
+    --bg: #ffffff;
+    --light-text: #121212;
+    --muted-text: #666666;
+    --card-bg: #f9f9f9;
+    --input-bg: #f0f0f0;
+    --bg-silk: #eeeeee;
+  }
+
+  :root.light {
+    --primary: #000000;
+    --accent: #555555;
+    --bg: #ffffff;
+    --light-text: #121212;
+    --muted-text: #666666;
+    --card-bg: #f9f9f9;
+    --input-bg: #f0f0f0;
+    --bg-silk: #eeeeee;
+  }
+
+  :root.dark {
+    --primary: #ffffff;
+    --accent: #d4d4d4;
+    --bg: #000000;
+    --light-text: #f1f1f1;
+    --muted-text: #cccccc;
+    --card-bg: #111111;
+    --input-bg: #181818;
+    --bg-silk: #272626;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--bg);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-light-text flex flex-col min-h-[100dvh] relative transition-colors duration-300;
+    font-family: 'Inter', sans-serif;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { @apply bg-primary rounded-lg; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-muted-text; }
+  
+  ::selection { background: var(--primary); color: var(--bg); }
+  ::-moz-selection { background: var(--primary); color: var(--bg); }
+
+  h3, p, input::placeholder, textarea::placeholder, input, textarea, button, a {
+    font-family: 'Inter', sans-serif !important;
+  }
+
+  img, svg, i[class*="fa-"] {
+    filter: grayscale(100%);
+    transition: filter 0.35s ease;
+  }
+
+  .project-card-3d:hover img {
+    filter: grayscale(0%);
+  }
+}
+
+@layer utilities {
+  .font-bebas {
+    font-family: 'Bebas Neue', sans-serif !important;
+    letter-spacing: -0.02em !important;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif !important;
+    letter-spacing: -0.03em !important;
+    font-size: clamp(3.8rem, 9.5vw, 7.5rem) !important;
+    line-height: 0.9 !important;
+    text-transform: uppercase;
+  }
+  .font-caitog {
+    font-family: 'Caitog', sans-serif !important;
+  }
+  .font-behati {
+    font-family: 'CS Behati', sans-serif !important;
+  }
+  .font-name {
+    font-family: 'Caitog', 'CS Behati', sans-serif !important;
+  }
+  .font-inter {
+    font-family: 'Inter', sans-serif !important;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .shimmer-text {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 12px var(--accent);
+  }
+}
+
+/* Global Animations & Effects that are easier to keep as CSS */
+@keyframes shimmer { to { background-position: 200% center; } }
+@keyframes floaty { 
+  0%, 100% { transform: translateY(0); } 
+  50% { transform: translateY(-20px); } 
+}
+@keyframes floatyBtn { 
+  0%, 100% { transform: translateY(0); } 
+  50% { transform: translateY(-16px); } 
+}
+@keyframes logoPulse {
+  from { box-shadow: 0 0 5px var(--primary), 0 0 10px rgba(192, 192, 192, 0.3); }
+  to { box-shadow: 0 0 15px var(--primary), 0 0 30px rgba(192, 192, 192, 0.8); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Cursor Avatar */
+.cursor-avatar {
+  @apply fixed w-10 h-10 flex items-center justify-center text-primary pointer-events-none z-[9999] opacity-0;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              opacity 0.35s ease-in-out;
+  user-select: none;
+}
+@media (hover: none) and (pointer: coarse), (max-width: 1024px) {
+  .cursor-avatar { display: none; }
+}
+.cursor-avatar.show { opacity: 1; }
+
+.avatar-character {
+  transition: transform 0.2s ease;
+}
+
+.cursor-avatar.face-left .avatar-character {
+  transform: scaleX(-1);
+}
+
+.avatar-svg {
+  transition: transform 0.2s ease;
+  overflow: visible;
+}
+
+/* Legs swinging animation */
+.avatar-leg {
+  stroke: currentColor;
+}
+.avatar-leg.left {
+  transform-origin: 15px 32px;
+  animation: legSwingLeft var(--run-speed, 0.4s) linear infinite;
+}
+.avatar-leg.right {
+  transform-origin: 25px 32px;
+  animation: legSwingRight var(--run-speed, 0.4s) linear infinite;
+}
+
+/* Arms swinging animation */
+.avatar-arm.left {
+  transform-origin: 11px 20px;
+  animation: legSwingRight var(--run-speed, 0.4s) linear infinite;
+}
+.avatar-arm.right {
+  transform-origin: 29px 20px;
+  animation: legSwingLeft var(--run-speed, 0.4s) linear infinite;
+}
+
+@keyframes legSwingLeft {
+  0%, 100% { transform: rotate(-25deg); }
+  50% { transform: rotate(25deg); }
+}
+@keyframes legSwingRight {
+  0%, 100% { transform: rotate(25deg); }
+  50% { transform: rotate(-25deg); }
+}
+
+/* Head & body bobbing when running or idle */
+.avatar-head, .avatar-body, .avatar-visor {
+  transition: transform 0.2s ease;
+}
+
+/* Idle state */
+.cursor-avatar.idle .avatar-leg, .cursor-avatar.idle .avatar-arm {
+  animation-play-state: paused;
+  transform: none;
+}
+.cursor-avatar.idle .avatar-svg {
+  animation: idleBob 1.5s ease-in-out infinite;
+}
+
+@keyframes idleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+
+/* Click squash-and-stretch animation */
+.cursor-avatar.clicking .avatar-character {
+  animation: squashStretch 0.15s ease-out;
+}
+
+@keyframes squashStretch {
+  0% { transform: scale(1); }
+  30% { transform: scaleX(1.3) scaleY(0.6); }
+  70% { transform: scaleX(0.8) scaleY(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* If clicked and flipped left, combine scaleX(-1) with the squash */
+.cursor-avatar.clicking.face-left .avatar-character {
+  animation: squashStretchLeft 0.15s ease-out;
+}
+
+@keyframes squashStretchLeft {
+  0% { transform: scaleX(-1) scaleY(1); }
+  30% { transform: scaleX(-1.3) scaleY(0.6); }
+  70% { transform: scaleX(-0.8) scaleY(1.2); }
+  100% { transform: scaleX(-1) scaleY(1); }
+}
+
+/* Speech bubble styling */
+.avatar-speech {
+  @apply absolute bottom-full mb-2 left-[70%] bg-primary text-bg font-space text-[0.75rem] px-3 py-1.5 rounded-xl shadow-md opacity-0 scale-75 pointer-events-none transition-all duration-300 origin-bottom-left whitespace-normal w-max max-w-[180px] text-left;
+  transform: translateZ(0);
+}
+.avatar-speech::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 6px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent;
+  border-top-color: var(--primary);
+}
+
+.cursor-avatar.speech-left .avatar-speech {
+  left: auto;
+  right: 70%;
+  transform-origin: bottom-right;
+}
+.cursor-avatar.speech-left .avatar-speech::after {
+  left: auto;
+  right: 6px;
+}
+.cursor-avatar.has-speech .avatar-speech {
+  @apply opacity-100 scale-100;
+}
+
+
+/* Forms autofill styling */
+input:-webkit-autofill, textarea:-webkit-autofill, select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px var(--bg) inset;
+  -webkit-text-fill-color: var(--light-text);
+  transition: background-color 5000s ease-in-out 0s;
+}
+input:-moz-autofill, textarea:-moz-autofill, select:-moz-autofill {
+  box-shadow: 0 0 0px 1000px var(--bg) inset;
+  -moz-text-fill-color: var(--light-text);
+}
+
+/* Animated space rover styling for Journey section */
+@keyframes roverEngine {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-1.5px) scaleY(0.96); }
+}
+.animate-rover {
+  animation: roverEngine 0.12s linear infinite;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Gentle bounce for chatbot floating icon */
+@keyframes bounceGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.animate-bounce-gentle {
+  animation: bounceGentle 2s ease-in-out infinite;
+}
+
+/* Swiper Cards Carousel custom styles for Projects */
+.Carousal_002 {
+  width: 280px !important;
+  height: 540px !important;
+  padding-bottom: 50px !important;
+  overflow: visible !important;
+}
+
+.Carousal_002 .swiper-slide {
+  opacity: 1 !important;
+}
+
+@media (min-width: 640px) {
+  .Carousal_002 {
+    width: 320px !important;
+    height: 540px !important;
+  }
+}
+
+/* Glowing Pagination Dots for Swiper */
+.Carousal_002 .swiper-pagination {
+  bottom: 0px !important;
+}
+
+.Carousal_002 .swiper-pagination-bullet {
+  background: var(--primary) !important;
+  opacity: 0.3 !important;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 0 5px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.Carousal_002 .swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  width: 22px !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 10px var(--primary);
+  background: var(--primary) !important;
+}
+
+/* Swiper Coverflow Carousel custom styles for Projects on Desktop */
+.Carousal_003 {
+  width: 100% !important;
+  height: 540px !important;
+  padding-bottom: 50px !important;
+  overflow: visible !important;
+}
+
+.Carousal_003 .swiper-slide {
+  width: 320px !important;
+  height: 480px !important;
+  opacity: 0.4;
+  transition: opacity 0.3s ease, transform 0.3s ease !important;
+}
+
+.Carousal_003 .swiper-slide-active {
+  opacity: 1;
+}
+
+/* Glowing Pagination Dots for Desktop Coverflow Swiper */
+.Carousal_003 .swiper-pagination {
+  bottom: 0px !important;
+}
+
+.Carousal_003 .swiper-pagination-bullet {
+  background: var(--primary) !important;
+  opacity: 0.3 !important;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 0 5px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.Carousal_003 .swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  width: 22px !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 10px var(--primary);
+  background: var(--primary) !important;
+}
+
+/* Override global grayscale filter for activity heatmap calendars */
+.calendar-container svg {
+  filter: none !important;
+}
+
+/* 3D Wireframe Globe Rotation */
+@keyframes spin3d {
+  0% {
+    transform: rotateX(20deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(20deg) rotateY(360deg);
+  }
+}
