@@ -1,6 +1,12 @@
 # Abhi Trivedi · Portfolio
 
-React and Vite portfolio adapted from [Pranjal Sahu’s project](https://github.com/Pranjal-Sahu21/portfolio).
+My personal portfolio, built with React and Vite.
+
+## Credits
+
+Thanks to [Pranjal Sahu](https://github.com/Pranjal-Sahu21) for designing and building the [original portfolio](https://github.com/Pranjal-Sahu21/portfolio). I adapted his code, layout, and animations to showcase my projects, research, and experience.
+
+## Development
 
 Run `npm ci` and `npm run dev` for local development. Run `npm run build` for production.
 
