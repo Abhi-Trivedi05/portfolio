@@ -4,7 +4,7 @@ My personal portfolio, built with React and Vite.
 
 ## Credits
 
-Special thanks to [Pranjal Sahu](https://github.com/Pranjal-Sahu21) for design idea.
+Special thanks to Pranjal Sahu for design idea.
 
 ## Development
 
