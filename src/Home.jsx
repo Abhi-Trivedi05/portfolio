@@ -95,7 +95,7 @@ export default function Home({ showContent = true }) {
               transition={{ delay: 0.2 }}
               data-hover-text="That's what I do!"
             >
-              I build backend systems and study how machines interpret images.
+              I engineer software, power it with AI, and automate what matters.
             </motion.p>
 
             <motion.p
@@ -107,6 +107,20 @@ export default function Home({ showContent = true }) {
             >
               Abhi Trivedi · B.Tech CSE, IIIT Vadodara
             </motion.p>
+            <motion.a
+              href="#contact"
+              data-hover-text="Get in touch"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55 }}
+              className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-primary/20 bg-bg/60 px-4 py-2 font-space text-xs font-medium text-primary transition-colors hover:border-primary/50 focus-visible:outline-offset-4"
+            >
+              <span aria-hidden="true" className="relative size-2">
+                <span className="absolute inset-0 rounded-full bg-emerald-400/50 motion-safe:animate-ping" />
+                <span className="absolute inset-0 rounded-full bg-emerald-400" />
+              </span>
+              Open for work
+            </motion.a>
           </motion.div>
 
           {/* Bottom Display Name: ABHI moving down letter-by-letter */}

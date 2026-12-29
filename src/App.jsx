@@ -1,8 +1,12 @@
+import { cases } from "./cases";
+import CaseStudy from "./CaseStudy";
 import { useEffect, useRef, useState } from "react";
+import Recruiter from "./Recruiter";
 import Home from "./Home";
 import About from "./About";
 import Journey from "./Journey";
 import Skills from "./Skills";
+import Research from "./Research";
 import Certifications from "./Certifications";
 import Projects from "./Projects";
 import Activity from "./Activity";
@@ -11,6 +15,7 @@ import Footer from "./Footer";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import "./index.css";
+import Constellation from "./components/Constellation";
 import Loader from "./Loader";
 import ChatBot from "./components/ChatBot";
 import { AnimatePresence } from "framer-motion";
@@ -20,9 +25,12 @@ import { RESUME_LINK } from "./utils";
 import { playHoverSound, playClickSound, playSpeechSound } from "./utils/audio";
 
 
+const view = new URLSearchParams(window.location.search).get("view");
+const skipIntro = view === "portfolio";
+
 function InnerApp() {
-  const [loading, setLoading] = useState(true);
-  const [showContent, setShowContent] = useState(false);
+  const [loading, setLoading] = useState(!skipIntro);
+  const [showContent, setShowContent] = useState(skipIntro);
   const [isTextHovered, setIsTextHovered] = useState(false);
 
   const dotRef = useRef(null);
@@ -341,6 +349,9 @@ function InnerApp() {
   useEffect(() => {
     window.history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
+    if (skipIntro && location.hash === "#projects") {
+      requestAnimationFrame(() => document.getElementById("projects")?.scrollIntoView({behavior:"instant"}));
+    }
 
     lenisRef.current = new Lenis({
       duration: 1.2,
@@ -420,27 +431,37 @@ function InnerApp() {
   }, []);
 
   useEffect(() => {
-    setTimeout(() => {
-      setLoading(false);
-    }, 7800);
-
-    setTimeout(() => {
-      setShowContent(true);
-    }, 8100);
+    if (skipIntro) return;
+    const exit = setTimeout(() => setLoading(false), 7800);
+    const reveal = setTimeout(() => setShowContent(true), 8100);
+    return () => {
+      clearTimeout(exit);
+      clearTimeout(reveal);
+    };
   }, []);
   return (
     <>
+      <a href="?view=recruiter" className="fixed top-4 right-4 z-[10000] rounded-full border border-white/25 bg-neutral-900 px-4 py-2 text-xs font-medium text-white shadow-sm hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4">
+        Recruiter mode
+      </a>
       <AnimatePresence>{loading && <Loader />}</AnimatePresence>
 
       <div className={`min-h-[100dvh] w-full relative bg-bg transition-colors duration-300 ${!showContent ? 'h-[100dvh] overflow-hidden' : ''}`}>
 
         {/* Main Content Wrapper (Scrolls normally, has solid bg and high z-index) */}
         <div className="relative z-20 bg-bg transition-colors duration-300">
+          {/* Bound the sticky background to the area below the full-height hero. */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[100dvh] bottom-0 -z-10">
+            <div className="sticky top-0 h-[100dvh] overflow-hidden">
+              <Constellation subtle />
+            </div>
+          </div>
           <main id="main-content">
             <Home showContent={showContent} />
             <About />
             <Journey />
             <Skills />
+            <Research />
             <Certifications />
             <Projects />
             <Activity />
@@ -494,6 +515,10 @@ function InnerApp() {
 }
 
 export default function App() {
+  const slug = new URLSearchParams(location.search).get("project");
+  const study = cases.find(item => item.slug === slug);
+  if (study) return <ThemeProvider><CaseStudy study={study} /></ThemeProvider>;
+  if (view === "recruiter") return <Recruiter />;
   return (
     <ThemeProvider>
       <StatsProvider>

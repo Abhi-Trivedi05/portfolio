@@ -1,0 +1,12 @@
+// Public descriptions only. August follow-ups are separate from the internship.
+export const roomWork = {
+  "Roommate matching": "I built the roommate profile, post editor, feed, saved listings and chat screens, along with the backend models and routes. I limited city suggestions to places with active posts and gave moderators tools to review profiles, posts, reports and conversations.",
+  "Visit scheduling": "I built the Visiting Partner dashboard and connected it to the admin scheduling panel. Staff could assign a partner to a visit, and the partner could update its status. I synchronized those changes with appointments and added notifications when an assignment changed.",
+  "Rental automation": "I added a scheduled job that checks upcoming vacancies every hour by default. When the availability date arrives, it marks the property vacant. I also added logic to cancel competing appointments when a rental is finalized and tested that the other customer’s visit was cancelled.",
+  "Property discovery": "I migrated the map to MapTiler, added location suggestions and nearby places, and connected advanced filters to server-side sorting and filtering. I added infinite scrolling and memoized listing cards so loading another page could reuse existing cards.",
+  "Property analytics": "I tracked property views and unlocks, added performance views for owners and brokers, and built charts for the admin panel. I introduced a 30-minute duplicate check so refreshing the same property would not inflate its view count.",
+  "Accounts and referrals": "I added role selection for accounts with multiple roles, built the password reset flow and connected referral validation and rewards to OTP signup. I also worked on coupon management and paginated wallet history.",
+  "Support and moderation": "I built support ticket screens and admin tools, routed listing-partner chats to a shared support inbox and added notifications. I also added property editing history, map previews for moderators and temporary listing links for sharing.",
+};
+export const roomHistory = "From May through July 2026, I authored 215 non-merge commits across the website (130), backend (57) and admin panel (28).";
+export const roomFollowUp = "In August, I connected the property access setting across the admin panel, backend and website, including map access. I also updated the mobile app’s coin icon and dependencies.";

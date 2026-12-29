@@ -1,3 +1,4 @@
+import Constellation from "./components/Constellation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { playSpeechSound, playStaircaseSound } from "./utils/audio";
@@ -87,14 +88,10 @@ export default function Loader() {
               borderRight: "1px solid rgba(255, 255, 255, 0.03)"
             }}
           >
-            {/* Grid overlay that slides up staggered with the panel */}
-            <div 
-              className="absolute inset-0 opacity-25 pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px)",
-                backgroundSize: "24px 24px"
-              }}
-            />
+            {/* Align one continuous pattern across the five moving panels. */}
+            <div className="absolute inset-y-0 w-[500%]" style={{ left: `-${i * 100}%` }}>
+              <Constellation />
+            </div>
           </motion.div>
         ))}
       </div>

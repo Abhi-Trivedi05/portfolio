@@ -14,6 +14,7 @@ export default function Footer() {
   ];
 
   const quickLinks = [
+    { id: "research", label: "Research" },
     { id: "certifications", label: "Certifications" },
     { id: "skills", label: "Skills" },
     { id: "projects", label: "Projects" },

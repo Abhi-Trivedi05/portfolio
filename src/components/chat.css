@@ -1,0 +1,69 @@
+.chat-launch:not([hidden]), .abhi-chat {
+  position:fixed; z-index:9600; bottom:24px; right:24px;
+  box-shadow:0 20px 70px #0008;
+}
+.chat-launch:not([hidden]) {
+  display:grid; place-items:center; border-radius:50%; width:56px; height:56px;
+  background:#fafafa; color:#171717; cursor:pointer;
+}
+.chat-launch span,.bot-mark:after {
+  content:""; position:absolute; top:5px; right:5px; width:10px; height:10px;
+  border-radius:50%; background:#43ce91; border:2px solid #171717;
+}
+.abhi-chat {
+  display:flex; flex-direction:column; width:min(420px,95vw); height:min(650px,93dvh);
+  font:14px/1.55 Inter,sans-serif; color:#eee; background:#141416f7; backdrop-filter:blur(24px);
+  border:1px solid #ffffff26; border-radius:24px; overflow:hidden; color-scheme:dark;
+}
+.abhi-chat.expanded { width:min(760px,94vw); height:93dvh }
+.abhi-chat :is(button,a,select) { cursor:pointer; color:inherit; transition:background .16s }
+.abhi-chat :is(button,a,select):hover { background:#ffffff15 }
+.abhi-chat :focus-visible { outline:2px solid #aaa; outline-offset:-2px }
+.abhi-chat button:disabled { opacity:.45; cursor:default }
+.abhi-chat header,.chat-tools,.chat-links,.chat-choices,.abhi-chat form { display:flex; align-items:center; gap:6px }
+.abhi-chat button,.chat-links a,.chat-choices a {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  border-radius:10px; padding:8px; font-size:12px;
+}
+.abhi-chat header { padding:16px 12px 12px 18px; gap:3px }
+.abhi-chat header b { font:600 16px "Space Grotesk",sans-serif }
+.abhi-chat small { color:#aaa; font-size:11px; display:block }
+.bot-mark { display:grid; place-items:center; position:relative; background:#303034; border-radius:13px; width:40px; height:40px; margin-right:9px }
+.bot-mark:after { top:-1px; right:-1px }
+.chat-tools { padding:4px 16px 14px; border-bottom:1px solid #ffffff14 }
+.chat-tools button,.chat-tools select { flex:1; min-width:0; height:36px; border:1px solid #ffffff20; border-radius:10px; font-size:12px; padding:0 8px }
+.chat-tools select { text-overflow:ellipsis; background:#222226 }
+.chat-tools button[aria-pressed=true],.abhi-chat form button:not(:disabled) { color:#171717; background:#eee }
+.chat-feed { flex:1; overflow:auto; padding:18px; overscroll-behavior:contain; scrollbar-width:thin; overflow-wrap:anywhere; user-select:text }
+.chat-welcome { padding:10px 0 18px }
+.chat-welcome h2 { font:600 24px/1.15 "Space Grotesk",sans-serif; letter-spacing:-.04em; margin-bottom:9px }
+.chat-welcome p { color:#bbb; font-size:13px }
+.chat-turn { margin-bottom:16px }
+.chat-question { width:fit-content; max-width:90%; margin:0 0 16px auto; padding:10px 14px; border-radius:16px 16px 3px 16px; background:#eee; color:#171717 }
+.chat-links { flex-wrap:wrap; gap:2px; margin-top:8px; color:#bbb }
+.chat-links a,.chat-choices :is(button,a) { border:1px solid #ffffff22; border-radius:20px; padding:6px 11px; text-align:left }
+.chat-choices { flex-wrap:wrap; gap:7px }
+.chat-choices a { color:#ddd }
+.abhi-chat form { margin:10px 14px max(14px,env(safe-area-inset-bottom)); border-radius:18px; background:#232326; border:1px solid #ffffff1c; padding:7px }
+.abhi-chat input { flex:1; min-width:0; padding:6px 9px; font-size:16px; background:none }
+.abhi-chat form button { height:36px; width:36px; border-radius:12px }
+.chat-prose > * { margin-bottom:10px }
+.chat-prose :is(h1,h2,h3,h4) { font:bold 16px/1.35 "Space Grotesk",sans-serif }
+.chat-prose ul,.chat-prose ol { padding-left:20px; list-style:disc }
+.chat-prose ol { list-style:decimal }
+.chat-prose li { margin-bottom:5px }
+.chat-prose a { text-decoration:underline }
+.chat-prose blockquote { border-left:2px solid #777; padding-left:12px }
+.chat-prose :is(td,th) { padding:6px; border:1px solid #ffffff30; min-width:88px }
+.chat-prose code { font-size:12px; background:#ffffff10; padding:2px 4px; border-radius:5px }
+.codebox { display:grid; grid-template-columns:minmax(0,1fr); background:#0d1117; border-radius:12px }
+.codebox button { justify-self:end }
+.codebox pre { overflow:auto; padding:0 12px 12px; white-space:pre }
+.codebox pre code { padding:0; background:none }
+.chat-caret { display:inline-block; width:7px; height:14px; background:#ddd; animation:blink .7s alternate infinite }
+@keyframes blink { to { opacity:.2 } }
+@media(max-width:700px) {
+  .abhi-chat,.abhi-chat.expanded { inset:0; width:100%; height:100dvh; border:0; border-radius:0; padding-top:env(safe-area-inset-top) }
+  .abhi-chat .resize-chat { display:none }
+  .chat-launch:not([hidden]) { right:16px; bottom:18px }
+}

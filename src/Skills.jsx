@@ -1,7 +1,10 @@
+import { useRef, useState } from "react";
+import { examplesFor } from "./skillExamples";
+import { RESUME_LINK } from "./utils";
 import { motion } from "framer-motion";
-import { CodeXml, Network, BrainCircuit, Database } from "lucide-react";
+import { CodeXml, Network, BrainCircuit, Database, X, ArrowUpRight } from "lucide-react";
 import StickyTitle from "./components/StickyTitle";
-import { skills } from "./profile";
+import { research, skills } from "./profile";
 import reactLogo from "../assets/react-logo.png";
 import tailwindLogo from "../assets/tailwindcss-logo.png";
 import mySqlLogo from "../assets/mysql-logo.png";
@@ -18,6 +21,10 @@ const categories = skills.map(([, title,, list], idx) => ({
 }));
 
 export default function Skills() {
+  const dialog = useRef(null);
+  const [selected, setSelected] = useState("");
+  const examples = examplesFor(selected);
+
   return (
     <section
       id="skills"
@@ -31,7 +38,8 @@ export default function Skills() {
         Skills & Expertise
       </StickyTitle>
 
-      <div className="w-full max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 text-left px-4 mt-16">
+      <p className="text-sm text-muted-text">Select a skill to see related work and training.</p>
+      <div className="w-full max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 text-left px-4 mt-6">
         {categories.map((category, idx) => {
           return (
             <motion.div
@@ -65,24 +73,52 @@ export default function Skills() {
                 className={`grid gap-2 w-full ${category.skillsGridClass}`}
               >
                 {category.skills.map((skill) => (
-                  <div
+                  <button
                     key={skill}
-                    className="group/skill flex items-center gap-3 bg-bg/50 dark:bg-input-bg/40 border border-primary/10 dark:border-primary/5 rounded-xl px-4 py-2.5 sm:py-3 shadow-xs select-none w-full"
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => {
+                      setSelected(skill);
+                      dialog.current.showModal();
+                    }}
+                    className="cursor-pointer hover:border-primary/60 focus-visible:outline-2 text-left flex items-center gap-2 bg-bg/50 dark:bg-input-bg/40 border border-primary/10 dark:border-primary/5 rounded-xl px-2 sm:px-4 py-2.5 sm:py-3 shadow-xs select-none w-full"
                     data-hover-text={skill}
                   >
-                    <div className="w-5 h-5 flex items-center justify-center relative flex-shrink-0">
+                    <span className="w-5 h-5 flex items-center justify-center relative flex-shrink-0">
                       {logos[skill] ? <img src={logos[skill]} alt="" className="w-5 h-5 object-contain" /> : <category.Icon size={18} className="text-primary" />}
-                    </div>
+                    </span>
                     <span className="text-primary font-space font-medium text-sm break-words min-w-0">
                       {skill}
                     </span>
-                  </div>
+                  </button>
                 ))}
               </div>
             </motion.div>
           );
         })}
       </div>
+      <dialog ref={dialog} aria-labelledby="skill-title" data-lenis-prevent
+        onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}
+        className="m-auto w-[min(92vw,30rem)] max-h-[80dvh] overflow-y-auto rounded-2xl border border-primary/15 bg-bg text-primary text-left backdrop:bg-black/60 backdrop:backdrop-blur-sm">
+        <div className="p-6">
+          <div className="flex items-center justify-between gap-3">
+            <h3 id="skill-title" className="font-syne text-2xl font-bold">{selected}</h3>
+            <button type="button" aria-label="Close skill details" onClick={() => dialog.current.close()}
+              className="p-2 rounded-full cursor-pointer hover:bg-primary/10"><X size={20}/></button>
+          </div>
+          {examples.map(({title, detail, href}) => (
+            <article key={title} className="mt-5 pt-5 border-t border-primary/15">
+              <h4 className="font-semibold">{title}</h4>
+              <p className="text-sm leading-6 text-muted-text my-2">{detail}</p>
+              <a className="inline-flex items-center gap-1 text-sm underline underline-offset-4" href={href} target="_blank" rel="noreferrer">
+                {href === RESUME_LINK ? "View résumé" : href === research.paper ? "Read paper" : href.startsWith("/") ? "View certificate" : href.startsWith("https://github.com/") ? "View repository" : "Open project"}
+                <ArrowUpRight size={15}/>
+              </a>
+            </article>
+          ))}
+          {!examples.length && <p className="mt-4 text-sm leading-6">I list {selected} on my <a href={RESUME_LINK} target="_blank" rel="noreferrer" className="underline">résumé</a>. I haven’t published a project example for it yet.</p>}
+        </div>
+      </dialog>
     </section>
   );
 }

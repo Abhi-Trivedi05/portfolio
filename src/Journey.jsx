@@ -2,10 +2,11 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import StickyTitle from "./components/StickyTitle";
 import { MapPin } from "lucide-react";
-import { journey as journeyData } from "./profile";
-import { Building2, CircuitBoard, CodeXml, GraduationCap } from "lucide-react";
+import { journey, schooling } from "./profile";
+import { Building2, CircuitBoard, CodeXml, GraduationCap, School } from "lucide-react";
 
-const icons = [Building2, CircuitBoard, CodeXml, GraduationCap];
+const journeyData = [...journey, ["", "School education", schooling.school, schooling.results]];
+const icons = [Building2, CircuitBoard, CodeXml, GraduationCap, School];
 export default function Journey() {
   const [hasAnimated, setHasAnimated] = useState(false);
   const [isDriving, setIsDriving] = useState(false);
@@ -128,7 +129,7 @@ export default function Journey() {
                 <h3 className="font-syne font-medium text-lg md:text-xl text-primary mb-2">{title}</h3>
                 <p className="font-space text-sm text-primary">{organization}</p>
                 <p className="text-muted-text text-sm leading-relaxed mt-3">{description}</p>
-                <span className="inline-block mt-4 bg-primary/10 text-primary border border-primary/20 text-xs font-space font-medium px-3 py-1 rounded-full">{date}</span>
+                {date && <span className="inline-block mt-4 bg-primary/10 text-primary border border-primary/20 text-xs font-space font-medium px-3 py-1 rounded-full">{date}</span>}
               </motion.div>
             </div>
           );

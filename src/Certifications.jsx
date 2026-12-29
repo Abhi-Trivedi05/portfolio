@@ -17,7 +17,7 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="flex flex-col justify-center items-center py-24 px-5 text-center relative bg-bg"
+      className="flex flex-col justify-center items-center py-24 px-5 text-center relative"
       ref={ref}
     >
       {/* Title */}
@@ -87,8 +87,8 @@ export default function Certifications() {
           </div>
         </motion.div>
       </AnimatePresence>
-      <div className="mt-12 max-w-4xl grid md:grid-cols-3 gap-6 text-left">
-        {highlights.map(([date, title, role, body]) =>
+      <div className="mt-12 max-w-4xl grid md:grid-cols-2 gap-6 text-left">
+        {highlights.filter(([, , role]) => role !== "Co-author").map(([date, title, role, body]) =>
           <article key={title} className="border-t border-primary/20 pt-4">
             <p className="text-xs font-space text-muted-text">{date} · {role}</p>
             <h3 className="font-syne font-bold text-primary mt-2">{title}</h3>

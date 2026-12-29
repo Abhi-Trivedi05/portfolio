@@ -1,0 +1,49 @@
+html:has(.recruiter) { scroll-behavior: auto; }
+body:has(.recruiter) .cursor-avatar { display: none; }
+.recruiter {
+  background: #fafbf9;
+  color: #172522;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 0 5vw 48px;
+}
+.recruiter :is(main,nav) { max-width: 920px; margin: auto; }
+.recruiter nav {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #d6dedb;
+}
+.recruiter a { color: #136354; font-weight: 600; }
+.recruiter a:hover { text-decoration: underline; }
+.recruiter .resume-link { background: #154a41; color: white; padding: 9px 15px; border-radius: 7px; }
+.recruiter header { padding: 36px 0; }
+.recruiter .availability, .recruiter h2 {
+  color: #136354;
+  font-size: 12px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.recruiter .availability::before { content: "● "; }
+.recruiter h1 { font-size: clamp(38px,6vw,58px); letter-spacing: -.05em; font-weight: 650; line-height: 1.2; }
+.recruiter header p { font-size: 18px; }
+.recruiter .links { display: flex; gap: 5px 20px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; }
+.recruiter section { border-top: 1px solid #d6dedb; padding: 28px 0; display: grid; grid-template-columns: 23% 1fr; gap: 16px; }
+.recruiter h2 { padding-top: 5px; }
+.recruiter h3 { font-size: 18px; font-weight: 650; line-height: 1.35; }
+.recruiter small { font-size: 14px; color: #50635e; }
+.recruiter p { margin-top: 6px; color: #344540; }
+.recruiter article + article { margin-top: 23px; }
+@media (max-width: 700px) {
+  .recruiter section { grid-template-columns: 1fr; }
+  .recruiter nav { font-size: 13px; }
+}
+@media print {
+  .recruiter nav { display: none; }
+  .recruiter article { break-inside: avoid; }
+}

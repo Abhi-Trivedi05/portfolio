@@ -454,3 +454,4 @@ input:-moz-autofill, textarea:-moz-autofill, select:-moz-autofill {
     transform: rotateX(20deg) rotateY(360deg);
   }
 }
+body:has(.case-page) .cursor-avatar { display: none; }

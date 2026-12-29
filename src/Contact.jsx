@@ -157,7 +157,6 @@ export default function Contact() {
                 </>
               )}
             </button>
-            <p className="text-center text-xs text-muted-text">{provider} processes your details and forwards your message to Abhi.</p>
             {errorMsg && (
               <p role="alert" className="font-space text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3 text-center mt-2 leading-relaxed">
                 {errorMsg}

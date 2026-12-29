@@ -7,7 +7,7 @@ Keep client data, confidential work, passwords and API keys out of this file. --
 ## Room As Home
 
 ### Summary
-Abhi was an SDE intern at Room As Home from May to July 2026. He shipped five features across three repositories for a platform serving 450+ users. His work included property recommendations, real-time roommate chat and admin tools. He also built seven REST endpoints and fixed bugs across the website and app.
+Abhi was an SDE intern at Room As Home from May to July 2026. He built roommate search and chat, property recommendations, visit scheduling, automated vacancy updates and analytics for a platform serving 450+ users. His work included seven REST endpoints and features across the website, backend and admin panel.
 
 ### Tech stack
 The website used React, TypeScript, Vite and Tailwind CSS. The admin panel used React and JavaScript. The backend used Node.js and Express with MongoDB through Mongoose. Abhi used Socket.IO for real-time chat and an in-memory JavaScript Map for recommendation caching.
@@ -31,7 +31,7 @@ Abhi added filters and map-based property previews for moderators, roommate mana
 Abhi worked on global property unlock, zero-coin access and free map discovery. The admin panel controlled the setting, the backend cleared cached settings when they changed, and the website adapted the visible actions and prompts. The internship certificate covers May–July 2026. Some related changes were recorded in August, so avoid dating every change to the internship.
 
 ### Individual responsibilities
-Abhi’s contributions covered the customer website, backend and admin panel. For example, he built both the server-side recommendation logic and the interface that displayed the results. He contributed to a team and does not claim sole ownership of the platform.
+Abhi’s contributions covered the customer website, backend and admin panel. He built the roommate module across all three, connected visiting partners to appointment scheduling, automated vacancy updates and developed both the recommendation algorithm and its interface. He contributed to a team and does not claim sole ownership of the platform.
 
 ### Engineering challenge
 One challenge was keeping recommendations current while avoiding repeated work. Expiring cached results limited how long they could be reused, while clearing an affected entry on edits handled changes sooner. Abhi has not identified a single hardest challenge.

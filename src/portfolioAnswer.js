@@ -1,7 +1,7 @@
-import { credentials, highlights, journey, projects, skills } from "./profile.js";
+import { research, credentials, highlights, journey, schooling, projects, skills } from "./profile.js";
 
 const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim();
-function findProject(q) {
+export function findProject(q) {
   return projects.find(([, title]) => q.includes(normalize(title))) ||
     projects.find(([, title]) => ({
       "Room As Home": /\brah\b|room as home|roomashome/,
@@ -61,8 +61,17 @@ export function internshipAnswer(text, previous, knowledge) {
   const { Summary, ...details } = notes;
   const fields = Object.entries(details);
   const topics = [
+    [/commit|git history/, "Commit history"],
+    [/august|after the internship|mobile app/, "After the internship"],
+    [/vacan|rental|automation|rented/, "Rental automation"],
+    [/visiting partner|appointment|schedul|site visit/, "Visit scheduling"],
+    [/analytic|view count|view tracking/, "Property analytics"],
+    [/referral|signup|password|coupon|wallet/, "Accounts and referrals"],
+    [/support|ticket|moderation/, "Support and moderation"],
+    [/filter|maptiler|infinite scroll|nearby/, "Property discovery"],
     [/cache|caching|redis/, "Caching implementation"],
     [/socket|chat|polling|duplicate/, "Real-time chat"],
+    [/roommate/, "Roommate matching"],
     [/recommend|ranking/, "Recommendations"],
     [/admin|moderat/, "Admin tools"],
     [/unlock|coin|route guard|access control/, "Access control"],
@@ -72,11 +81,11 @@ export function internshipAnswer(text, previous, knowledge) {
     [/tech stack|technologies|framework|language|stack|database/, "Tech stack"],
     [/backend|endpoints/, "Backend"]
   ];
-  if (/features|five features/.test(q)) return [Summary, details["Admin tools"], details["Access control"]].filter(Boolean).join("\n\n");
+  if (/features/.test(q)) return [Summary, details["Property discovery"], details["Accounts and referrals"], details["Support and moderation"]].filter(Boolean).join("\n\n");
   const topic = topics.find(([pattern]) => pattern.test(q));
   if (topic && details[topic[1]]) return details[topic[1]];
   if (followUp.test(q)) {
-    return ["Recommendations", "Caching implementation", "Real-time chat", "Backend"]
+    return ["Roommate matching", "Visit scheduling", "Rental automation", "Property analytics"]
       .map(key => details[key]).filter(Boolean).join("\n\n");
   }
 
@@ -101,16 +110,18 @@ export function portfolioAnswer(text, previous, resume) {
   if (/leetcode/.test(q)) return "https://leetcode.com/u/4Z9uB0nG4c/";
   if (/instagram/.test(q)) return "https://www.instagram.com/abhi_trivedii_45/";
   if (/contact|e ?mail|hire|reach|phone|number|call/.test(q)) return "You can reach Abhi at abhitrivedi2005@gmail.com or +91 8355021882.";
+  const schoolInfo = schooling.school + "\n" + schooling.results;
+  if (/\b(school|schooling|10th|12th|class 10|class 12|pcm)\b/.test(q) && !/amazon|summer/.test(q)) return schoolInfo;
   if (/where.*(based|from|live)|location/.test(q)) return "Abhi is based in Kanpur, India.";
   if (/college|education|degree|cpi|cgpa|gpa|graduat|university|stud(y|ies)/.test(q)) {
     const [date, degree, college] = journey.at(-1);
-    return degree + " at " + college + "\n" + date + " (expected graduation)";
+    return degree + " at " + college + "\n" + date + " (expected graduation)" + (q.includes("education") ? "\n\n" + schoolInfo : "");
   }
   if (/\bsac\b/.test(q)) return credentials.find(c => c.title.startsWith("SAC")).detail;
   const cert = credentials.find(c => q.includes(normalize(c.issuer)) || q.includes(normalize(c.title)));
   if (cert && !/research|paper|publication/.test(q)) return [cert.title, cert.date, cert.detail].filter(Boolean).join("\n");
   if (/certif|credential|hackathon/.test(q)) return credentials.map(c => c.issuer + " · " + c.title).join("\n");
-  if (/paper|publication|research|forensic/.test(q)) return highlights[0].join("\n");
+  if (/paper|publication|research|splicing|icvgip|forensic/.test(q)) return [research.title, research.authors.join(", "), research.abstract, research.paper].join("\n\n");
   if (/achievement|award|leader/.test(q)) return highlights.map(row => row[3]).join("\n");
   if (/teaching|gymkhana|intern|experience|work history|jobs?\b/.test(q)) {
     const roles = journey.slice(0,-1).filter(([,title]) => /teaching/.test(q) ? title.includes("Teaching") : /gymkhana|web dev/.test(q) ? title.includes("Web") : !q.includes("intern") || title.includes("Intern"));

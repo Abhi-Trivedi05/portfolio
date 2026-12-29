@@ -12,3 +12,6 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+[functions.chat]
+  included_files = ["src/knowledge.md"]

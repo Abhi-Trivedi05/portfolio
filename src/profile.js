@@ -1,11 +1,16 @@
+export const schooling = {
+  school: "Super International School, Kanpur",
+  results: "Class 12 (PCM) · 93.4% | Class 10 · 94.6%",
+};
+
 export const journey = [
-  ["May – Jul 2026", "Software Development Engineer Intern", "Room as Home", "I shipped five features across three repositories for 450+ users, including free map discovery and property access without coins. I also built seven REST endpoints and added caching and route guards."],
+  ["May – Jul 2026", "Software Development Engineer Intern", "Room as Home", "I built roommate search and chat, visit scheduling and automated vacancy updates for a platform serving 450+ users. I also developed seven REST endpoints and property analytics across the website, backend and admin panel."],
   ["Aug 2025 – May 2026", "Teaching Assistant", "IIIT Vadodara", "I guided 200+ students through more than 20 lab experiments in physics, digital logic and circuit analysis."],
   ["Aug 2024 – Jan 2025", "Web Development Intern · Co-lead", "IIIT Vadodara", "I co-led development of the Gymkhana portal for 500+ students, building club management and event registration with Next.js and Node.js."],
   ["Aug 2023 – May 2027", "B.Tech in Computer Science and Engineering", "IIIT Vadodara · CPI 8.67/10", "My coursework spans data structures, object-oriented programming, databases, software engineering, computer architecture, AI, machine learning and digital image processing."]
 ]
 export const projects = [
-  ["SDE Internship", "Room As Home", "Full-stack development · REST APIs · Caching", "I helped 450+ users discover rooms by adding free map browsing and property access without coins. I also built seven API endpoints and added caching and route guards.", "https://app.roomashome.com"],
+  ["SDE Internship", "Room As Home", "React · Node.js · MongoDB · Socket.IO", "I built roommate search, live chat and property recommendations. I also automated vacancy updates and connected partner scheduling to the admin dashboard for a platform serving 450+ users.", "https://app.roomashome.com"],
   ["Contributor", "AI Code Editor", "Next.js · TypeScript · Monaco Editor · Groq", "I worked on the editor and its AI integration. Developers can describe file changes in plain language, compare versions and roll back edits without touching Git history.", "https://github.com/Arun-Prajapat45/AIcodeEditor"],
   ["Research collaboration", "Signature Forensics", "Python · PyTorch · EfficientNet · FastAPI", "We combined neural image features with texture and edge descriptors to detect forged signatures. Our model achieved 98% verification accuracy on 3,400+ samples from 170 writers.", "https://github.com/rishi12145/signature-forensics"],
   ["Web application", "Student Portal", "JavaScript", "Students can register for the next semester, browse the curriculum and read announcements. Administrators verify fee payments and approve registrations before faculty advisors give final approval.", "https://student-portal01.onrender.com"],
@@ -67,3 +72,19 @@ export const credentials = [
     src: "/credentials/udemy.webp"
   }
 ]
+
+export const research = {
+  title: "Benchmarking Deep Learning Approaches for Splicing Forgery Detection in Document Image Preprocessing Pipelines",
+  authors: ["Rishikesh Gopal", "P. Sriya Reddy", "Abhi Trivedi", "Deepika Gupta"],
+  venue: "Handwritten Document Forensics Workshop · ICVGIP 2025 · IIT Mandi",
+  repo: "https://github.com/rishi12145/Benchmarking-DeepLearning-Splicing-Forgery-Detection",
+  paper: "https://github.com/rishi12145/Benchmarking-DeepLearning-Splicing-Forgery-Detection/blob/HEAD/paper/Benchmarking_Deep_Learning_Approaches_for_Splicing_Forgery_Detection_in_Document_Image_Preprocessing_Pipelines%20(2)%20(1).pdf",
+  abstract: "Splicing inserts part of one image into another. Can a neural network detect the edit even when the seam is hard to see? We compared three convolutional networks on the same set of authentic and tampered images. DenseNet201 and ResNet50 achieved nearly identical accuracy, but DenseNet201 identified a larger share of tampered images.",
+  methodology: "We used 7,000 images from CASIA 2.0, including 5,000 authentic and 2,000 tampered examples. We normalized the images using ImageNet statistics and resized them for each model. We evaluated all three classifiers using five-fold cross-validation with an 80/20 training and test split.",
+  architecture: "ResNet50 uses residual connections. InceptionV3 examines features at multiple scales. DenseNet201 passes features from earlier layers to later layers within each dense block, allowing the network to reuse fine visual details.",
+  results: [
+    { model: "DenseNet201", accuracy: "99.42%", precision: "97.48%", recall: "99.02%", f1: "98.24%", auc: "0.99" },
+    { model: "ResNet50", accuracy: "99.40%", precision: "88.80%", recall: "89.80%", f1: "89.30%", auc: "0.90" },
+    { model: "InceptionV3", accuracy: "96.20%", precision: "97.80%", recall: "94.40%", f1: "96.10%", auc: "0.94" }
+  ]
+};

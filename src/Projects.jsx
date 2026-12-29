@@ -1,3 +1,4 @@
+import { cases } from "./cases";
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import StickyTitle from "./components/StickyTitle";
@@ -19,22 +20,25 @@ const covers = [
 function ProjectCard({ project, index }) {
   const [role, title, stack, description, link] = project;
   const [Icon, color] = covers[index];
-  const Tag = link ? "a" : "article";
   return (
-    <Tag href={link} target={link ? "_blank" : undefined} rel={link ? "noopener noreferrer" : undefined}
-      className="group/proj block w-full h-full bg-input-bg border border-primary/10 rounded-2xl p-3.5 md:p-4 text-left shadow-md project-card-3d no-underline"
-      data-hover-text={link?.startsWith("https://github.com/") ? "View on GitHub" : link ? "Open live app" : stack}>
-      <div className="relative grid place-items-center overflow-hidden rounded-xl h-32 md:h-40 text-white"
+    <article
+      className="group/proj relative flex flex-col w-full h-full bg-input-bg border border-primary/10 rounded-2xl p-3.5 md:p-4 text-left shadow-md project-card-3d no-underline"
+      >
+      <div className="relative grid place-items-center overflow-hidden rounded-xl h-28 md:h-32 shrink-0 text-white"
         style={{background: `radial-gradient(ellipse at 50% 100%, ${color}, #11141b)`}}>
         <div className="absolute inset-0 opacity-20" style={{backgroundImage:"radial-gradient(#fff 1px, transparent 1px)",backgroundSize:"16px 16px"}} />
         <Icon size={68} strokeWidth={1.25} className="relative transition-transform group-hover/proj:scale-110"/>
         <span className="absolute left-3 bottom-2 font-space text-xs">{role}</span>
-        {link && <ArrowUpRight size={18} className="absolute top-3 right-3"/>}
+
       </div>
       <h3 className="mt-4 text-lg font-syne font-bold shimmer-text leading-snug">{title}</h3>
       <p className="mt-2 font-space text-xs text-primary">{stack}</p>
       <p className="mt-3 text-[0.82rem] leading-relaxed text-muted-text">{description}</p>
-    </Tag>
+      <div className="flex items-center justify-between mt-auto pt-3 font-space text-sm">
+        <a aria-label={`Case study for ${title}`} href={cases[index].href} className="text-primary font-bold after:absolute after:inset-0" data-hover-text="Read case study">Case study →</a>
+        {link && <a href={link} target="_blank" rel="noreferrer" className="relative flex gap-1 items-center text-primary hover:underline">{link.includes("github.com") ? "GitHub" : "Live demo"}<ArrowUpRight size={15}/></a>}
+      </div>
+    </article>
   );
 }
 
