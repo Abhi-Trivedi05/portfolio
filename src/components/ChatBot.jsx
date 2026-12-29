@@ -175,7 +175,7 @@ export default function ChatBot() {
           const url = projects.find(([, name]) => name === turn.topic)?.[4];
           return <div key={i} className="chat-turn">
             <p className="chat-question">{turn.question}</p>
-            {turn.text && <Suspense fallback={<p>{turn.text}</p>}><ChatMarkdown text={turn.text}/></Suspense>}
+            {turn.text && <Suspense fallback={<p>{turn.text}</p>}><ChatMarkdown text={turn.text} question={turn.question}/></Suspense>}
             {active ? <span className="chat-caret" aria-label="Generating"/> : <>
               {turn.status && <small>{turn.status}</small>}
               <div className="chat-links">

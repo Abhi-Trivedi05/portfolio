@@ -1,3 +1,4 @@
+import { wantsTable } from "../../src/chatFormat.js";
 import { readFileSync } from "node:fs";
 import { readKnowledge } from "../../src/knowledge.js";
 import { projects, credentials, skills, highlights, journey, schooling, research } from "../../src/profile.js";
@@ -11,7 +12,7 @@ function allowed(ip) {
   return ++entry.count <= 12;
 }
 
-function prompt(topic, recruiter) {
+function prompt(topic, recruiter, question) {
   const knowledge = readKnowledge(readFileSync("src/knowledge.md", "utf8"));
   const focus = Object.hasOwn(knowledge, topic) ? topic : "";
   const facts = { research, schooling, journey, skills, highlights, projects,
@@ -23,7 +24,9 @@ Email abhitrivedi2005@gmail.com, phone +91 8355021882, GitHub Abhi-Trivedi05, Li
 ${recruiter ? "Recruiter mode: lead with relevant evidence for the role, concrete results and clear limits. Keep answers scannable." : "Be conversational and concise."}
 ${focus ? "Current project: " + focus + ". Resolve follow-ups about this project using the detailed notes." : ""}
 Use only documented facts about Abhi. Distinguish individual contributions from team functionality. Never invent metrics, tools, API paths or personal preferences. For technical follow-ups, explain tradeoffs and design in depth, clearly labeling illustrative examples. If asked for code, give a short original example, not claimed source code.
-Use clean Markdown with blank lines, fenced language-tagged code and short tables where helpful. No HTML or escaped bullets. Navigation buttons are added separately.
+Answer the latest question directly. Use one or two conversational paragraphs for explanations. For multiple distinct points, use short Markdown bullets with occasional bold labels. Avoid repeating headings or copying the layout of earlier answers.
+${wantsTable(question) ? "The latest question requests a table. Keep it compact." : "Do not use tables or pipe-separated rows, even for comparisons. Use prose or bullets."}
+Separate paragraphs with blank lines. Use fenced language-tagged blocks for code. No HTML or escaped bullets. Navigation buttons are added separately.
 Portfolio facts: ${JSON.stringify(facts)}`;
 }
 
@@ -44,7 +47,7 @@ export async function chat(req, env, ip) {
       ["https://api.openai.com/v1/chat/completions", env.OPENAI_API_KEY, "gpt-4o-mini"],
       ["https://api.puter.com/puterai/openai/v1/chat/completions", env.PUTER_AUTH_TOKEN, "gpt-4o-mini"]
     ];
-  const history = [{ role: "system", content: prompt(topic, recruiter === true) }, ...messages];
+  const history = [{ role: "system", content: prompt(topic, recruiter === true, messages.at(-1).content) }, ...messages];
   for (const [url, key, model] of providers) {
     if (!key || req.signal.aborted) continue;
     try {
